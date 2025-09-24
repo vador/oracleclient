@@ -49,6 +49,12 @@ public class OraclePaddingClient {
          * TODO : YOUR CODE HERE
          */
 
+        byte[] b1 = xorArray(decoded, iv);
+        result = xorArray(b1, buildPaddingArray(BLOCK_SIZE-position));
+
+
+        result[position]=(byte)(result[position]^guess^1);
+
         return result;
     }
 
@@ -90,6 +96,11 @@ public class OraclePaddingClient {
         /*
         TODO : YOUR CODE HERE
          */
+
+        for (int i = 0; i < blocNumber; i++) {
+            System.arraycopy(message, i * BLOCK_SIZE, result[i], 0, BLOCK_SIZE);
+        }
+
         return result;
     }
 
