@@ -1,3 +1,6 @@
+/**
+ * BEN YAHIA Chaima , ZRAN Ibtihel
+ */
 package org.dador.paddingOracleClient;
 
 
@@ -24,9 +27,11 @@ public class OraclePaddingClient {
     protected byte[] buildPaddingArray(int n) {
         byte[] result = new byte[BLOCK_SIZE];
 
-        /**
-         * TODO : Your CODE HERE
-         */
+        for (int i = BLOCK_SIZE-n; i < BLOCK_SIZE; i++) {
+            result[i] = (byte) n;
+
+
+        }
         return result;
     }
 
@@ -43,10 +48,17 @@ public class OraclePaddingClient {
      */
     protected byte[] buildGuessForPosition(byte[] iv, byte[] decoded, int position, byte guess) {
         byte[] result = new byte[BLOCK_SIZE];
+        int paddingVal= BLOCK_SIZE-position;
+        byte[] padding = buildPaddingArray(paddingVal);
 
-        /**
-         * TODO : YOUR CODE HERE
-         */
+        for (int i = 0; i < BLOCK_SIZE; i++) {
+            if (i==position) {
+                result[i] = (byte)(iv[i]^decoded[i]^guess^padding[i]);
+            }else{
+                result[i] = (byte) (iv[i]^decoded[i]^padding[i]);
+
+            }
+        }
 
         return result;
     }
@@ -63,9 +75,7 @@ public class OraclePaddingClient {
      * @throws URISyntaxException
      */
     public int getPaddingLengthForLastBlock(PaddingOracleQuery poq, byte[] previousbloc, byte[] lastbloc) throws IOException, URISyntaxException {
-        /**
-         * TODO : Your Code HERE
-         */
+
         // should not arrive here !
         return 0;
     }
@@ -86,9 +96,12 @@ public class OraclePaddingClient {
 
         byte[][] result = new byte[blocNumber][BLOCK_SIZE];
 
-        /*
-        TODO : YOUR CODE HERE
-         */
+        for (int i = 0; i < blocNumber; i++) {
+            for (int j = 0; j < BLOCK_SIZE; j++) {
+                result[i][j] = message[i * BLOCK_SIZE + j];
+            }
+
+        }
         return result;
     }
 
