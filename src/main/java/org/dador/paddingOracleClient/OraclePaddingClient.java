@@ -1,3 +1,4 @@
+/** BOUGATF AMINE et BOUKTIT SAMIRA TELECOM3 **/
 package org.dador.paddingOracleClient;
 
 
@@ -23,10 +24,10 @@ public class OraclePaddingClient {
      */
     protected byte[] buildPaddingArray(int n) {
         byte[] result = new byte[BLOCK_SIZE];
-
-        /**
-         * TODO : Your CODE HERE
-         */
+        int i=0;
+        for(i = BLOCK_SIZE-n; i<BLOCK_SIZE; i++){
+            result[i] = (byte)n;
+        }
         return result;
     }
 
@@ -44,9 +45,10 @@ public class OraclePaddingClient {
     protected byte[] buildGuessForPosition(byte[] iv, byte[] decoded, int position, byte guess) {
         byte[] result = new byte[BLOCK_SIZE];
 
-        /**
-         * TODO : YOUR CODE HERE
-         */
+           System.arraycopy(iv, 0, result,0, iv.length);
+           result = xorArray(decoded, result);
+           result = xorArray(result, buildPaddingArray(BLOCK_SIZE-position));
+           result[position] ^= guess;
 
         return result;
     }
@@ -86,9 +88,9 @@ public class OraclePaddingClient {
 
         byte[][] result = new byte[blocNumber][BLOCK_SIZE];
 
-        /*
-        TODO : YOUR CODE HERE
-         */
+        for(int i =0; i<blocNumber;i++){
+            System.arraycopy(message, i*BLOCK_SIZE, result[i], 0, BLOCK_SIZE);
+        }
         return result;
     }
 
@@ -163,8 +165,8 @@ public class OraclePaddingClient {
             String hexresult = "";
             int padlen;
 
-            //for (int i = 0; i < messageblocks.length - 1; i++) {
-            for (int i = 0; i < 1; i++) {
+            for (int i = 0; i < messageblocks.length - 1; i++) {
+            //for (int i = 0; i < 1; i++) {
 
                 if (i == messageblocks.length - 2) {
                     System.out.print("Decodage du dernier bloc : calcul du padding");
