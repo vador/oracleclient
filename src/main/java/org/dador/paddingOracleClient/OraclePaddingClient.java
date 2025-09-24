@@ -7,6 +7,8 @@ import java.net.URISyntaxException;
 import static org.dador.paddingOracleClient.HexConverters.*;
 
 /**
+ *
+ * nom binome : JASNY Ziad et AKBILI Hamza
  * Main Class for Padding OracleClient
  */
 public class OraclePaddingClient {
@@ -24,9 +26,10 @@ public class OraclePaddingClient {
     protected byte[] buildPaddingArray(int n) {
         byte[] result = new byte[BLOCK_SIZE];
 
-        /**
-         * TODO : Your CODE HERE
-         */
+        for (int i = BLOCK_SIZE - n; i < BLOCK_SIZE; i++) {
+            result[i] = (byte) n;
+        }
+
         return result;
     }
 
@@ -44,9 +47,26 @@ public class OraclePaddingClient {
     protected byte[] buildGuessForPosition(byte[] iv, byte[] decoded, int position, byte guess) {
         byte[] result = new byte[BLOCK_SIZE];
 
-        /**
-         * TODO : YOUR CODE HERE
-         */
+        //dernier octet
+        /*
+        for (int i = 0; i < BLOCK_SIZE - 1; i++) {
+            result[i] = iv[i];
+        }
+        result[BLOCK_SIZE - 1] = (byte) (iv[BLOCK_SIZE - 1] ^ guess ^ 0x01);
+        */
+
+        //avant dernier octet
+        int padValue = BLOCK_SIZE - position;
+
+        for (int i = 0; i < BLOCK_SIZE; i++) {
+            if (i < position) {
+                result[i] = iv[i];
+            } else if (i == position) {
+                result[i] = (byte) (iv[i] ^ guess ^ padValue);
+            } else {
+                result[i] = (byte) (iv[i] ^ decoded[i] ^ padValue);
+            }
+        }
 
         return result;
     }
@@ -63,10 +83,19 @@ public class OraclePaddingClient {
      * @throws URISyntaxException
      */
     public int getPaddingLengthForLastBlock(PaddingOracleQuery poq, byte[] previousbloc, byte[] lastbloc) throws IOException, URISyntaxException {
-        /**
-         * TODO : Your Code HERE
-         */
-        // should not arrive here !
+
+        for (int pad = 1; pad <= BLOCK_SIZE; pad++) {
+            byte[] test = previousbloc.clone();
+            test[BLOCK_SIZE - pad] ^= 0x01;
+
+            byte[] query = new byte[test.length + lastbloc.length];
+            System.arraycopy(test, 0, query, 0, BLOCK_SIZE);
+            System.arraycopy(lastbloc, 0, query, BLOCK_SIZE, BLOCK_SIZE);
+
+            if (poq.query(toHexFromByteArray(query)) == false) {
+                return pad;
+            }
+        }
         return 0;
     }
 
@@ -86,9 +115,16 @@ public class OraclePaddingClient {
 
         byte[][] result = new byte[blocNumber][BLOCK_SIZE];
 
-        /*
-        TODO : YOUR CODE HERE
-         */
+        for (int i = 0; i < blocNumber; i++) {
+            for (int j = 0; j <BLOCK_SIZE; j++) {
+
+                result[i][j] = message[i *BLOCK_SIZE+j];
+            }
+        }
+
+
+
+
         return result;
     }
 
@@ -163,8 +199,8 @@ public class OraclePaddingClient {
             String hexresult = "";
             int padlen;
 
-            //for (int i = 0; i < messageblocks.length - 1; i++) {
-            for (int i = 0; i < 1; i++) {
+            for (int i = 0; i < messageblocks.length - 1; i++) {
+           // for (int i = 0; i < 1; i++) {
 
                 if (i == messageblocks.length - 2) {
                     System.out.print("Decodage du dernier bloc : calcul du padding");
