@@ -28,6 +28,11 @@ public class OraclePaddingClient {
         /**
          * TODO : Your CODE HERE
          */
+
+        for(int i = BLOCK_SIZE - n; i < BLOCK_SIZE; i++){
+            result[i]= (byte) n;
+        }
+
         return result;
     }
 
@@ -43,17 +48,18 @@ public class OraclePaddingClient {
      * @return a byte array with c0...c(i-1)||ci+i+g||cj+mj+i||...||cn+mn+i
      */
     protected byte[] buildGuessForPosition(byte[] iv, byte[] decoded, int position, byte guess) {
-        byte[] result = new byte[BLOCK_SIZE];
-
+        byte[] result = new byte[BLOCK_SIZE];;
         /**
          * TODO : YOUR CODE HERE
          */
+
 
         byte[] b1 = xorArray(decoded, iv);
         result = xorArray(b1, buildPaddingArray(BLOCK_SIZE-position));
 
 
-        result[position]=(byte)(result[position]^guess^1);
+        result[position]=(byte)(result[position]^guess);
+
 
         return result;
     }
@@ -175,8 +181,8 @@ public class OraclePaddingClient {
             String hexresult = "";
             int padlen;
 
-            //for (int i = 0; i < messageblocks.length - 1; i++) {
-            for (int i = 0; i < 1; i++) {
+            for (int i = 0; i < messageblocks.length - 1; i++) {
+            //for (int i = 0; i < 1; i++) {
 
                 if (i == messageblocks.length - 2) {
                     System.out.print("Decodage du dernier bloc : calcul du padding");
