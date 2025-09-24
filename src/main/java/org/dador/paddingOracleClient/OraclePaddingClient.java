@@ -46,7 +46,10 @@ public class OraclePaddingClient {
         byte[] result = new byte[BLOCK_SIZE];
 
            System.arraycopy(iv, 0, result,0, iv.length);
-           result[position]^=(byte) (guess^1);
+           result = xorArray(decoded, result);
+           result = xorArray(result, buildPaddingArray(BLOCK_SIZE-position));
+           result[position] ^= guess;
+
 
         return result;
     }
